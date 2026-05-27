@@ -1,5 +1,9 @@
 # Release Notes - Hourly Pricing for ComEd
 
+## [1.0.9] - (versionCode: 10)
+### Fixes
+- CICD cleanup, no prod changes
+
 ## [1.0.7] - (versionCode: 8)
 ### Fixes
 - Fixed loading animation
