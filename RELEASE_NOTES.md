@@ -1,5 +1,11 @@
 # Release Notes - Hourly Pricing for ComEd
 
+## [1.0.7] - (versionCode: 8)
+### Fixes
+- Fixed loading animation
+- Fixed preview images
+- Added missing drawables to keep.xml
+
 ## [1.0.5] - (versionCode: 6)
 ### Improvements
 - Tile and complication picker labels are now shorter: "5-Min Price" and "Hourly Price".
