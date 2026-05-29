@@ -10,7 +10,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
@@ -97,10 +96,11 @@ fun PriceScreenContent(
         label = "RefreshRotation",
     )
 
-    val columnState = rememberResponsiveColumnState(
-        first = ItemType.Text,
-        last = ItemType.SingleButton,
-    )
+    val columnState =
+        rememberResponsiveColumnState(
+            first = ItemType.Text,
+            last = ItemType.SingleButton,
+        )
 
     AppScaffold {
         ScreenScaffold(
@@ -147,7 +147,7 @@ fun PriceScreenContent(
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Center,
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
                     ) {
                         // Trend Icon (Left)
                         if (state.priceTrend == PriceTrend.DOWN) {
