@@ -18,8 +18,8 @@ android {
         applicationId = "com.nortano.comedhourlypricing"
         minSdk = 30
         targetSdk = 34
-        versionCode = 10
-        versionName = "1.0.9"
+        versionCode = 14
+        versionName = "1.0.13"
         vectorDrawables {
             useSupportLibrary = true
         }

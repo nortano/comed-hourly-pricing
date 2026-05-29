@@ -1,5 +1,13 @@
 # Release Notes - Hourly Pricing for ComEd
 
+## [1.0.13] - (versionCode: 14)
+### Improvements
+- Refactored the main app screen to use a scrollable layout (`ScalingLazyColumn`), ensuring all content (price, timestamps, refresh button) is fully accessible without being cut off on smaller or round watch faces.
+- Adjusted the splash screen icon size for better scaling and proportions.
+- Moved preview and screenshot drawables to `drawable-nodpi` to prevent unintended density scaling.
+- Updated lint suppressions for Wear OS tile preview and adaptive icon rules.
+- Bumped Compose BOM, Wear Compose, coroutines, and Gradle wrapper to latest versions.
+
 ## [1.0.9] - (versionCode: 10)
 ### Fixes
 - CICD cleanup, no prod changes
