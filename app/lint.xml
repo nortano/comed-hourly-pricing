@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <lint>
-    <!-- Ignore the IconLocation for the Tile preview images -->
-    <issue id="IconLocation">
-        <ignore path="res/drawable/tile_preview.png" />
-        <ignore path="res/drawable-round/tile_preview.png" />
-    </issue>
+    <!-- Ignore missing round previews as we just use the square one for both -->
+    <issue id="SquareAndRoundTilePreviews" severity="ignore" />
+
+    <!-- Adaptive icons commonly have XML in anydpi and WebP/PNG in density folders for fallback -->
+    <issue id="IconXmlAndPng" severity="ignore" />
 
     <!--
         The kotlin version in libs.versions.toml only drives the serialization/compose/ktlint

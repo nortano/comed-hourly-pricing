@@ -1,5 +1,10 @@
 # Release Notes - Hourly Pricing for ComEd
 
+## [1.0.10] - (versionCode: 11)
+### Improvements
+- Refactored the main app screen to use a scrollable layout (`ScalingLazyColumn`), ensuring the current price and timestamps are fully accessible without text getting cut off on smaller or round watch faces.
+- Adjusted the splash screen icon size for better scaling and proportions.
+
 ## [1.0.9] - (versionCode: 10)
 ### Fixes
 - CICD cleanup, no prod changes

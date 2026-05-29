@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -39,8 +40,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.wear.compose.material.Icon
 import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.Text
+import com.google.android.horologist.annotations.ExperimentalHorologistApi
 import com.google.android.horologist.compose.layout.AppScaffold
+import com.google.android.horologist.compose.layout.ScalingLazyColumn
+import com.google.android.horologist.compose.layout.ScalingLazyColumnDefaults.ItemType
 import com.google.android.horologist.compose.layout.ScreenScaffold
+import com.google.android.horologist.compose.layout.rememberResponsiveColumnState
 import com.nortano.comedhourlypricing.R
 import com.nortano.comedhourlypricing.utils.getRelativeTime
 
@@ -71,6 +76,7 @@ fun PriceScreen(viewModel: PriceViewModel) {
     )
 }
 
+@OptIn(ExperimentalHorologistApi::class)
 @Composable
 fun PriceScreenContent(
     state: PriceUiState,
@@ -91,55 +97,57 @@ fun PriceScreenContent(
         label = "RefreshRotation",
     )
 
+    val columnState = rememberResponsiveColumnState(
+        first = ItemType.Text,
+        last = ItemType.SingleButton,
+    )
+
     AppScaffold {
         ScreenScaffold(
+            scrollState = columnState.state,
             modifier =
                 Modifier
                     .fillMaxSize()
                     .background(MaterialTheme.colors.background),
         ) {
-            Box(
+            ScalingLazyColumn(
+                columnState = columnState,
                 modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center,
             ) {
-                // Main Content
-                Column(
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp)
-                            .padding(bottom = 12.dp),
-                    // Shifts the center content up slightly
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    // Error Message (if any)
-                    if (!state.errorMessage.isNullOrBlank()) {
+                // Error Message (if any)
+                if (!state.errorMessage.isNullOrBlank()) {
+                    item {
                         Text(
                             text = stringResource(R.string.error_label),
                             color = MaterialTheme.colors.error,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
-                            modifier = Modifier.padding(bottom = 4.dp),
+                            modifier = Modifier.padding(bottom = 2.dp),
+                            textAlign = TextAlign.Center,
                         )
                     }
+                }
 
-                    // 5-min Price Label
+                // 5-min Price Label
+                item {
                     Text(
                         text = stringResource(R.string.label_5min),
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
                         color = Color(0xFFAAAAAA),
-                        modifier = Modifier.padding(bottom = 2.dp),
+                        textAlign = TextAlign.Center,
                     )
+                }
 
-                    // Massive Current Price
+                // Massive Current Price
+                item {
                     val displayPrice = state.priceText ?: stringResource(R.string.empty_price)
                     val fullText = stringResource(R.string.price_with_unit, displayPrice)
 
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Center,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp)
                     ) {
                         // Trend Icon (Left)
                         if (state.priceTrend == PriceTrend.DOWN) {
@@ -176,7 +184,7 @@ fun PriceScreenContent(
                                     }
                                 },
                             color = priceTier.color,
-                            maxLines = 1,
+                            textAlign = TextAlign.Center,
                         )
 
                         // Trend Icon (Right)
@@ -189,8 +197,10 @@ fun PriceScreenContent(
                             )
                         }
                     }
+                }
 
-                    // Hourly Average
+                // Hourly Average
+                item {
                     val hourlyPrice = state.hourlyAvgPriceText ?: stringResource(R.string.empty_price)
                     Text(
                         text = stringResource(R.string.hourly_label, hourlyPrice),
@@ -198,10 +208,12 @@ fun PriceScreenContent(
                         fontWeight = FontWeight.Normal,
                         color = Color.White,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(top = 8.dp),
+                        modifier = Modifier.padding(top = 4.dp),
                     )
+                }
 
-                    // Time since last update
+                // Time since last update
+                item {
                     val context = LocalContext.current
                     val updatedText =
                         state.updatedAtMillis?.let { getRelativeTime(context, it) } ?: stringResource(R.string.no_data)
@@ -211,29 +223,31 @@ fun PriceScreenContent(
                         fontWeight = FontWeight.Medium, // Slightly bolder for readability
                         color = Color(0xFFAAAAAA), // Brighter gray
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(top = 4.dp),
+                        modifier = Modifier.padding(top = 2.dp),
                     )
                 }
 
                 // Refresh Button at the bottom
-                Box(
-                    modifier =
-                        Modifier
-                            .align(Alignment.BottomCenter)
-                            .padding(bottom = 12.dp)
-                            .clip(CircleShape)
-                            .clickable(enabled = !state.isRefreshing) { onRefresh() }
-                            .padding(8.dp), // clickable padding area
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Refresh,
-                        contentDescription = stringResource(R.string.refresh_description),
-                        tint = if (state.isRefreshing) priceTier.color else Color.Gray,
+                item {
+                    Box(
                         modifier =
                             Modifier
-                                .size(24.dp)
-                                .rotate(if (state.isRefreshing) rotation else 0f),
-                    )
+                                .padding(top = 6.dp, bottom = 8.dp)
+                                .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+                                .clip(CircleShape)
+                                .clickable(enabled = !state.isRefreshing) { onRefresh() }
+                                .padding(8.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Refresh,
+                            contentDescription = stringResource(R.string.refresh_description),
+                            tint = if (state.isRefreshing) priceTier.color else Color.Gray,
+                            modifier =
+                                Modifier
+                                    .size(24.dp)
+                                    .rotate(if (state.isRefreshing) rotation else 0f),
+                        )
+                    }
                 }
             }
         }
